@@ -147,7 +147,14 @@ public class LicenciaController : ControllerBase
         byte[] aesKey, jsonBytes;
         try
         {
-            aesKey = System.IO.File.ReadAllBytes("Claves/aes.key");
+            //aesKey = System.IO.File.ReadAllBytes("Claves/aes.key");
+
+            var rutaAes = Path.Combine(
+                AppContext.BaseDirectory,
+                "Claves",
+                "aes.key");
+
+            aesKey = System.IO.File.ReadAllBytes(rutaAes);
             if (aesKey.Length != 16 && aesKey.Length != 24 && aesKey.Length != 32)
                 return BadRequest("Tamaño de clave AES inválido.");
 
