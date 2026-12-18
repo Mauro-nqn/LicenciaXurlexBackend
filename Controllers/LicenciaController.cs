@@ -112,9 +112,26 @@ public class LicenciaController : ControllerBase
         }
 
         //  Verificar firma sobre datos cifrados
+        //try
+        //{
+        //    var clavePublica = System.IO.File.ReadAllText("Claves/clave_publica.pem");
+        //    using var rsa = RSA.Create();
+        //    rsa.ImportFromPem(clavePublica.ToCharArray());
+
+        //    if (!rsa.VerifyData(datosConIV, firma, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1))
+        //        return BadRequest("Firma inválida.");
+        //}
+
+        //para railway y local
         try
         {
-            var clavePublica = System.IO.File.ReadAllText("Claves/clave_publica.pem");
+            var rutaClavePublica = Path.Combine(
+                AppContext.BaseDirectory,
+                "Claves",
+                "clave_publica.pem");
+
+            var clavePublica = System.IO.File.ReadAllText(rutaClavePublica);
+
             using var rsa = RSA.Create();
             rsa.ImportFromPem(clavePublica.ToCharArray());
 

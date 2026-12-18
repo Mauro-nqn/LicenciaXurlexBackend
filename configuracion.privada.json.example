@@ -1,0 +1,11 @@
+{
+  "ConnectionStrings": {
+    "Default": ""
+  },
+  "Jwt": {
+    "Key": ""
+  },
+  "LicenciaTool": {
+    "MasterKey": ""
+  }
+}
