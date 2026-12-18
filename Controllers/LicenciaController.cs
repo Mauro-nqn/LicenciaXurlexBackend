@@ -206,35 +206,64 @@ public class LicenciaController : ControllerBase
 
     [AllowAnonymous]
     [HttpPost("verificar")]
-    public async Task<IActionResult> VerificarLicencia([FromBody] LicenciaVerificacionDto dto)
+    //public async Task<IActionResult> VerificarLicencia([FromBody] LicenciaVerificacionDto dto)
+    //{
+    //    var licencia = await _repo.VerificarLicenciaAsync(dto.ClaveLicencia, dto.DispositivoId);
+
+    ////    var horaArgentina = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow,
+    ////TimeZoneInfo.FindSystemTimeZoneById("Argentina Standard Time"));
+    ////    System.Diagnostics.Debug.WriteLine($"✅ Datetime: {horaArgentina} ");
+
+
+    //    var utcSimulada = DateTime.UtcNow.AddHours(-5); // 5 horas antes
+    //    var horaArgentina = TimeZoneInfo.ConvertTimeFromUtc(utcSimulada,
+    //        TimeZoneInfo.FindSystemTimeZoneById("Argentina Standard Time"));
+
+    //    Console.WriteLine($"🕒 Hora Argentina simulada: {horaArgentina}");
+
+    //    if (licencia == null || !licencia.Activa || licencia.ValidoHasta < horaArgentina)
+    //        return Unauthorized(new { mensaje = "Licencia inválida o expirada" });
+
+    //    //return Ok(new LicenciaVerificadaDto
+    //    //{
+    //    //    Clave = licencia.Clave,
+    //    //    DispositivoId = licencia.DispositivoId,
+    //    //    FechaExpiracion = licencia.ValidoHasta,
+    //    //    Activa = licencia.Activa,
+    //    //    MaxUsuariosLocales = licencia.MaxUsuariosLocales
+    //    //});
+
+    //    //System.Diagnostics.Debug.WriteLine($"✅ Verificada: {licencia.Clave} - UsuariosLocales: {licencia.MaxUsuariosLocales} - Dispositivos: {licencia.MaxDispositivos}");
+
+
+    //    return Ok(new LicenciaVerificadaDto
+    //    {
+    //        Clave = licencia.Clave,
+    //        DispositivoId = licencia.DispositivoId,
+    //        FechaExpiracion = licencia.ValidoHasta,
+    //        Activa = licencia.Activa,
+    //        MaxUsuariosLocales = licencia.MaxUsuariosLocales,
+    //        MaxDispositivos = licencia.MaxDispositivos,
+    //        PermitirRemoto = licencia.PermitirRemoto,
+    //        ApiUrl = licencia.ApiUrl
+    //    });
+    //}
+
+    public async Task<IActionResult> VerificarLicencia(
+    [FromBody] LicenciaVerificacionDto dto)
     {
-        var licencia = await _repo.VerificarLicenciaAsync(dto.ClaveLicencia, dto.DispositivoId);
+        var licencia = await _repo.VerificarLicenciaAsync(
+            dto.ClaveLicencia, dto.DispositivoId);
 
-    //    var horaArgentina = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow,
-    //TimeZoneInfo.FindSystemTimeZoneById("Argentina Standard Time"));
-    //    System.Diagnostics.Debug.WriteLine($"✅ Datetime: {horaArgentina} ");
-
-
-        var utcSimulada = DateTime.UtcNow.AddHours(-5); // 5 horas antes
-        var horaArgentina = TimeZoneInfo.ConvertTimeFromUtc(utcSimulada,
-            TimeZoneInfo.FindSystemTimeZoneById("Argentina Standard Time"));
-
-        Console.WriteLine($"🕒 Hora Argentina simulada: {horaArgentina}");
-
-        if (licencia == null || !licencia.Activa || licencia.ValidoHasta < horaArgentina)
-            return Unauthorized(new { mensaje = "Licencia inválida o expirada" });
-
-        //return Ok(new LicenciaVerificadaDto
-        //{
-        //    Clave = licencia.Clave,
-        //    DispositivoId = licencia.DispositivoId,
-        //    FechaExpiracion = licencia.ValidoHasta,
-        //    Activa = licencia.Activa,
-        //    MaxUsuariosLocales = licencia.MaxUsuariosLocales
-        //});
-
-        //System.Diagnostics.Debug.WriteLine($"✅ Verificada: {licencia.Clave} - UsuariosLocales: {licencia.MaxUsuariosLocales} - Dispositivos: {licencia.MaxDispositivos}");
-
+        if (licencia == null ||
+            !licencia.Activa ||
+            licencia.ValidoHasta <= DateTime.UtcNow)
+        {
+            return Unauthorized(new
+            {
+                mensaje = "Licencia inválida o expirada"
+            });
+        }
 
         return Ok(new LicenciaVerificadaDto
         {
