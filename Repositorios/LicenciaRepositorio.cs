@@ -93,51 +93,68 @@ public class LicenciaRepositorio : ILicenciaRepositorio
 
 
 
-    public async Task<LicenciaRegistrada?> VerificarLicenciaAsync(string claveLicencia, string dispositivoId)
+    //public async Task<LicenciaRegistrada?> VerificarLicenciaAsync(string claveLicencia, string dispositivoId)
+    //{
+    //    var clave = claveLicencia.Trim().ToLower();
+    //    var dispositivo = dispositivoId.Trim().ToLower();
+
+    //    var utcSimulada = DateTime.UtcNow.AddHours(-5); // 5 horas antes
+    //    var horaArgentina = TimeZoneInfo.ConvertTimeFromUtc(utcSimulada,
+    //        TimeZoneInfo.FindSystemTimeZoneById("Argentina Standard Time"));
+
+    //    Console.WriteLine($"🕒 Hora Argentina simulada: {horaArgentina}");
+
+
+
+    //    System.Diagnostics.Debug.WriteLine($"🔍 Buscando licencia con:");
+    //    System.Diagnostics.Debug.WriteLine($"🔑 Clave: {clave}");
+    //    System.Diagnostics.Debug.WriteLine($"💻 Dispositivo: {dispositivo}");
+    //    System.Diagnostics.Debug.WriteLine($"🕒 Fecha actual (UTC): {horaArgentina}");
+
+    //    var todas = await _context.Licencias.ToListAsync();
+
+    //    foreach (var lic in todas)
+    //    {
+    //        System.Diagnostics.Debug.WriteLine("–––––––––––––––––––––––––––––––");
+    //        System.Diagnostics.Debug.WriteLine($"➡ Licencia ID: {lic.Id}");
+    //        System.Diagnostics.Debug.WriteLine($"   Clave BD: {lic.Clave}");
+    //        System.Diagnostics.Debug.WriteLine($"   DispositivoId BD: {lic.DispositivoId}");
+    //        System.Diagnostics.Debug.WriteLine($"   Activa: {lic.Activa}");
+    //        System.Diagnostics.Debug.WriteLine($"   ValidoHasta: {lic.ValidoHasta} (UTC)");
+    //        System.Diagnostics.Debug.WriteLine($"   Coincide Clave: {lic.Clave.Trim().ToLower() == clave}");
+    //        System.Diagnostics.Debug.WriteLine($"   Coincide Dispositivo: {lic.DispositivoId.Trim().ToLower() == dispositivo}");
+    //        System.Diagnostics.Debug.WriteLine($"   Fecha válida: {lic.ValidoHasta > horaArgentina}");
+    //        System.Diagnostics.Debug.WriteLine($"   Estado final: {lic.Clave.Trim().ToLower() == clave && lic.DispositivoId.Trim().ToLower() == dispositivo && lic.Activa && lic.ValidoHasta > horaArgentina}");
+    //    }
+
+    //    var licencia = todas.FirstOrDefault(l =>
+    //        l.Clave.Trim().ToLower() == clave &&
+    //        l.DispositivoId.Trim().ToLower() == dispositivo &&
+    //        l.Activa &&
+    //        l.ValidoHasta > horaArgentina);
+
+    //    return licencia;
+    //}
+
+    public async Task<LicenciaRegistrada?> VerificarLicenciaAsync(
+    string claveLicencia, string dispositivoId)
     {
         var clave = claveLicencia.Trim().ToLower();
         var dispositivo = dispositivoId.Trim().ToLower();
+        var ahoraUtc = DateTime.UtcNow;
 
-        var utcSimulada = DateTime.UtcNow.AddHours(-5); // 5 horas antes
-        var horaArgentina = TimeZoneInfo.ConvertTimeFromUtc(utcSimulada,
-            TimeZoneInfo.FindSystemTimeZoneById("Argentina Standard Time"));
-
-        Console.WriteLine($"🕒 Hora Argentina simulada: {horaArgentina}");
-
-        
-
-        System.Diagnostics.Debug.WriteLine($"🔍 Buscando licencia con:");
-        System.Diagnostics.Debug.WriteLine($"🔑 Clave: {clave}");
-        System.Diagnostics.Debug.WriteLine($"💻 Dispositivo: {dispositivo}");
-        System.Diagnostics.Debug.WriteLine($"🕒 Fecha actual (UTC): {horaArgentina}");
-
-        var todas = await _context.Licencias.ToListAsync();
-
-        foreach (var lic in todas)
-        {
-            System.Diagnostics.Debug.WriteLine("–––––––––––––––––––––––––––––––");
-            System.Diagnostics.Debug.WriteLine($"➡ Licencia ID: {lic.Id}");
-            System.Diagnostics.Debug.WriteLine($"   Clave BD: {lic.Clave}");
-            System.Diagnostics.Debug.WriteLine($"   DispositivoId BD: {lic.DispositivoId}");
-            System.Diagnostics.Debug.WriteLine($"   Activa: {lic.Activa}");
-            System.Diagnostics.Debug.WriteLine($"   ValidoHasta: {lic.ValidoHasta} (UTC)");
-            System.Diagnostics.Debug.WriteLine($"   Coincide Clave: {lic.Clave.Trim().ToLower() == clave}");
-            System.Diagnostics.Debug.WriteLine($"   Coincide Dispositivo: {lic.DispositivoId.Trim().ToLower() == dispositivo}");
-            System.Diagnostics.Debug.WriteLine($"   Fecha válida: {lic.ValidoHasta > horaArgentina}");
-            System.Diagnostics.Debug.WriteLine($"   Estado final: {lic.Clave.Trim().ToLower() == clave && lic.DispositivoId.Trim().ToLower() == dispositivo && lic.Activa && lic.ValidoHasta > horaArgentina}");
-        }
-
-        var licencia = todas.FirstOrDefault(l =>
-            l.Clave.Trim().ToLower() == clave &&
-            l.DispositivoId.Trim().ToLower() == dispositivo &&
-            l.Activa &&
-            l.ValidoHasta > horaArgentina);
+        var licencia = await _context.Licencias
+            .FirstOrDefaultAsync(l =>
+                l.Clave.Trim().ToLower() == clave &&
+                l.DispositivoId.Trim().ToLower() == dispositivo &&
+                l.Activa &&
+                l.ValidoHasta > ahoraUtc);
 
         return licencia;
     }
 
 
-    
+
 
 
 
